@@ -1,0 +1,582 @@
+/* =========================================
+   RESET / BASE
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: #202638;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(circle at 10% 20%, rgb(249, 250, 250), transparent 35%),
+    radial-gradient(circle at 90% 25%, rgba(113, 147, 255, 0.28), transparent 35%),
+    radial-gradient(circle at 50% 55%, rgba(255, 184, 170, 0.32), transparent 40%),
+    linear-gradient(135deg, #d7f7fa, #f8f4fa, #e3eaff);
+
+  background-attachment: fixed;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================================
+   FULL SCREEN IMAGE BACKGROUND
+========================================= */
+
+.image-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.image-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(2px);
+}
+
+/* =========================================
+   HEADER / NAVBAR
+========================================= */
+
+.top-header {
+  width: 100%;
+  height: 85px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 clamp(14px, 3vw, 40px);
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* LEFT - TWO LOGOS */
+
+.navbar-logos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.navbar-logo img {
+  width: 60px;
+  height: 60px;
+
+  object-fit: contain;
+  display: block;
+
+  transition: 0.3s ease;
+}
+
+.navbar-logo img:hover {
+  transform: scale(1.08);
+}
+
+/* CENTER - NAV LINKS */
+
+.nav-links {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(20px, 3.5vw, 55px);
+
+  margin: 0 clamp(10px, 2.5vw, 35px);
+}
+
+.nav-links a {
+  text-decoration: none;
+
+  color: #d4d6e1;
+
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* RIGHT - SIGN IN + HAMBURGER */
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.signin {
+  flex-shrink: 0;
+  text-decoration: none;
+
+  background: linear-gradient(135deg, #8bcff2, #8c83e8);
+  color: #ffffff;
+
+  padding: 13px 30px;
+  border-radius: 50px;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  box-shadow:
+    0 5px 15px rgba(86, 62, 217, 0.2),
+    inset 0 2px 5px rgba(255, 255, 255, 0.3);
+
+  transition: all 0.35s ease;
+}
+
+.signin:hover {
+  background: linear-gradient(135deg, #70c8ee, #7568d9);
+  color: #ffffff;
+
+  transform: translateY(-3px) scale(1.04);
+
+  box-shadow:
+    0 9px 22px rgba(86, 62, 217, 0.3),
+    0 0 12px rgba(139, 207, 242, 0.5);
+}
+
+/* Hamburger button (hidden on desktop) */
+
+.menu-toggle {
+  display: none;
+
+  width: 44px;
+  height: 44px;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.menu-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   COUNCIL SECTION
+========================================= */
+
+.council-section {
+  padding: 70px 6%;
+  min-height: 100vh;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.heading h1 {
+  font-size: clamp(24px, 4vw, 38px);
+  color: #f5f6f8;
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.heading p {
+  color: #777777;
+  font-size: 16px;
+}
+
+/* MEMBERS GRID */
+
+.members-container {
+  max-width: 1300px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* cards added from the admin API sit directly in the grid */
+#admin-council-list {
+  display: contents;
+}
+
+/* MEMBER CARD */
+
+.member-card {
+  min-width: 0;
+
+  background: #d9e6f1cd;
+  border-radius: 18px;
+  overflow: hidden;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+  transition: 0.3s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Member image - circle (scales with the card) */
+
+.member-card img {
+  width: min(220px, 70%);
+  aspect-ratio: 1 / 1;
+  height: auto;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  display: block;
+
+  margin: 25px auto 15px;
+}
+
+.member-info {
+  padding: 22px;
+  text-align: center;
+}
+
+.member-info h2 {
+  font-size: 20px;
+  color: #02050a;
+  margin-bottom: 7px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.member-info h3 {
+  font-size: 15px;
+  color: #2a2186;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.member-info p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #090808;
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS (large -> small)
+========================================= */
+
+/* ---------- Laptop (<= 1200px) ---------- */
+@media (max-width: 1200px) {
+  .members-container {
+    gap: 20px;
+  }
+
+  .member-info {
+    padding: 18px 14px;
+  }
+
+  .member-info h2 {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Tablet landscape (<= 992px): hamburger menu ---------- */
+@media (max-width: 992px) {
+  .top-header {
+    height: 75px;
+  }
+
+  .navbar-logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  .navbar-logo img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .nav-container {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+
+    margin: 0;
+    padding: 8px 0;
+
+    background: rgba(20, 24, 60, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav-links a {
+    font-size: 17px;
+    padding: 14px 22px;
+    white-space: normal;
+  }
+
+  .nav-links a:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .signin {
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+
+  .council-section {
+    padding: 55px 5%;
+  }
+
+  .members-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Tablet portrait (<= 768px) ---------- */
+@media (max-width: 768px) {
+  .council-section {
+    padding: 45px 18px;
+  }
+
+  .heading {
+    margin-bottom: 32px;
+  }
+
+  .members-container {
+    gap: 18px;
+  }
+}
+
+/* ---------- Mobile (<= 600px) ---------- */
+@media (max-width: 600px) {
+  .top-header {
+    height: 68px;
+    padding: 0 12px;
+  }
+
+  .navbar-logos {
+    gap: 6px;
+  }
+
+  .navbar-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .navbar-logo img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nav-right {
+    gap: 8px;
+  }
+
+  .signin {
+    padding: 9px 16px;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .council-section {
+    padding: 36px 14px 50px;
+    min-height: 0;
+  }
+
+  .members-container {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    gap: 20px;
+  }
+
+  .member-card img {
+    width: min(200px, 65%);
+    margin-top: 22px;
+  }
+}
+
+/* ---------- Extra small (<= 400px) ---------- */
+@media (max-width: 400px) {
+  .navbar-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navbar-logo img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .signin {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ---------- Landscape phones (short screens) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .top-header {
+    height: 60px;
+  }
+
+  .nav-links {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+}
+
+/* ---------- Large screens (>= 1600px) ---------- */
+@media (min-width: 1600px) {
+  .members-container {
+    max-width: 1500px;
+  }
+}
+
+/* Touch screens have no hover: don't lift cards on tap */
+@media (hover: none) {
+  .member-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>MI CLUB - Contact</title>
+
+    <style>
+      /* ================= RESET ================= */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      /* ================= BODY ================= */
+
+      body {
+        font-family: Arial, sans-serif;
+        color: #efefef;
+
+        background:
+          radial-gradient(circle at 10% 20%, #d9faff, transparent 35%),
+          radial-gradient(circle at 90% 40%, #eee1ff, transparent 35%),
+          radial-gradient(circle at 50% 90%, #fff0f5, transparent 40%), #ffffff;
+
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* =========================================
+         FULL SCREEN IMAGE BACKGROUND
+      ========================================= */
+
+      .image-background {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        z-index: -2;
+        overflow: hidden;
+      }
+
+      .image-background img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .image-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(2px);
+      }
+
+      /* =========================================
+         HEADER / NAVBAR
+      ========================================= */
+
+      .top-header {
+        width: 100%;
+        height: 85px;
+
+        display: flex;
+        align-items: center;
+
+        padding: 0 clamp(14px, 3vw, 40px);
+
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        width: 100%;
+        max-width: 1500px;
+
+        margin: 0 auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      /* LEFT - TWO LOGOS */
+
+      .navbar-logos {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .navbar-logo {
+        width: 65px;
+        height: 65px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+      }
+
+      .navbar-logo img {
+        width: 60px;
+        height: 60px;
+
+        object-fit: contain;
+        display: block;
+
+        transition: 0.3s ease;
+      }
+
+      .navbar-logo img:hover {
+        transform: scale(1.08);
+      }
+
+      /* CENTER - NAV LINKS */
+
+      .nav-links {
+        flex: 1;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: clamp(20px, 3.5vw, 55px);
+
+        margin: 0 clamp(10px, 2.5vw, 35px);
+      }
+
+      .nav-links a {
+        text-decoration: none;
+
+        color: #d4d6e1;
+
+        font-size: clamp(15px, 1.5vw, 20px);
+        font-weight: 500;
+
+        white-space: nowrap;
+
+        transition: 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+
+      /* RIGHT - SIGN IN + HAMBURGER */
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .signin {
+        flex-shrink: 0;
+        text-decoration: none;
+
+        background: linear-gradient(135deg, #8bcff2, #8c83e8);
+        color: #ffffff;
+
+        padding: 13px 30px;
+        border-radius: 50px;
+
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid rgba(255, 255, 255, 0.45);
+
+        box-shadow:
+          0 5px 15px rgba(86, 62, 217, 0.2),
+          inset 0 2px 5px rgba(255, 255, 255, 0.3);
+
+        transition: all 0.35s ease;
+      }
+
+      .signin:hover {
+        background: linear-gradient(135deg, #70c8ee, #7568d9);
+        color: #ffffff;
+
+        transform: translateY(-3px) scale(1.04);
+
+        box-shadow:
+          0 9px 22px rgba(86, 62, 217, 0.3),
+          0 0 12px rgba(139, 207, 242, 0.5);
+      }
+
+      /* Hamburger button (hidden on desktop) */
+
+      .menu-toggle {
+        display: none;
+
+        width: 44px;
+        height: 44px;
+
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 10px;
+
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #ffffff;
+        border-radius: 2px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      .menu-toggle.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .menu-toggle.open span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* ================= CONTACT HEADER ================= */
+
+      .contact-header {
+        text-align: center;
+
+        padding: clamp(35px, 6vw, 55px) 20px clamp(20px, 4vw, 35px);
+      }
+
+      .contact-header h1 {
+        font-family: Georgia, serif;
+
+        font-size: clamp(30px, 5vw, 42px);
+
+        color: #f0eef7;
+
+        margin-bottom: 15px;
+      }
+
+      .contact-header p {
+        max-width: 650px;
+
+        margin: auto;
+
+        color: #e0d2d2;
+
+        line-height: 1.6;
+
+        font-size: clamp(14px, 1.6vw, 15px);
+      }
+
+      /* ================= CONTACT CARDS ================= */
+
+      .contact-cards {
+        max-width: 1000px;
+
+        margin: 15px auto 55px;
+
+        padding: 0 20px;
+
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 20px;
+      }
+
+      .contact-card {
+        background: rgba(255, 255, 255, 0.82);
+
+        border: 1px solid #e5e5e5;
+
+        border-radius: 12px;
+
+        padding: 30px 20px;
+
+        text-align: center;
+
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+
+        transition: 0.3s;
+
+        min-width: 0;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-3px);
+
+        box-shadow: 0 8px 22px rgba(86, 62, 217, 0.12);
+      }
+
+      .icon {
+        font-size: 25px;
+
+        color: #231861;
+
+        margin-bottom: 12px;
+      }
+
+      .contact-card h3 {
+        font-size: 16px;
+
+        margin-bottom: 10px;
+      }
+
+      .contact-card p {
+        font-size: 14px;
+
+        color: #090606;
+
+        line-height: 1.5;
+
+        overflow-wrap: anywhere;
+      }
+
+      .contact-card a {
+        color: #727070;
+
+        text-decoration: none;
+      }
+
+      .contact-card a:hover {
+        color: #1a124a;
+      }
+
+      /* ================= MESSAGE SECTION ================= */
+
+      .message-section {
+        max-width: 1000px;
+
+        margin: 0 auto;
+
+        padding: 0 20px 70px;
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 70px;
+
+        align-items: start;
+      }
+
+      /* ================= FEEDBACK ================= */
+
+      .feedback-box h2 {
+        font-family: Georgia, serif;
+
+        font-size: clamp(26px, 4vw, 32px);
+
+        margin-bottom: 25px;
+      }
+
+      .message-form {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 16px;
+      }
+
+      .message-form input,
+      .message-form textarea {
+        width: 100%;
+
+        padding: 14px 16px;
+
+        border: 1px solid #999;
+
+        border-radius: 8px;
+
+        outline: none;
+
+        font-family: Arial, sans-serif;
+
+        font-size: 14px;
+
+        background: rgba(230, 226, 226, 0.85);
+      }
+
+      .message-form input:focus,
+      .message-form textarea:focus {
+        border-color: #211855;
+      }
+
+      .message-form textarea {
+        height: 150px;
+
+        resize: vertical;
+      }
+
+      .send-btn {
+        width: fit-content;
+
+        padding: 13px 25px;
+
+        border: none;
+
+        border-radius: 7px;
+
+        background: #15a8ec;
+
+        color: rgb(254, 254, 255);
+
+        font-size: 18px;
+
+        cursor: pointer;
+
+        transition: 0.3s;
+      }
+
+      .send-btn:hover {
+        background: #15a8ec;
+
+        transform: translateY(-2px);
+      }
+
+      #feedbackMsg {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      /* ================= INFO BOX ================= */
+
+      .info-box h2 {
+        font-size: 25px;
+
+        margin-bottom: 8px;
+      }
+
+      .info-box p {
+        font-size: 17px;
+
+        line-height: 1.55;
+
+        color: #ffffff;
+
+        margin-bottom: 20px;
+      }
+
+      .info-box h3 {
+        font-size: 25px;
+
+        margin-bottom: 8px;
+      }
+
+      .quick-links {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+
+        margin-bottom: 18px;
+      }
+
+      .quick-links a {
+        color: #24186a;
+
+        font-size: 17px;
+
+        text-decoration: none;
+      }
+
+      .quick-links a:hover {
+        text-decoration: underline;
+      }
+
+      .info-box .contact-info {
+        margin-bottom: 5px;
+      }
+
+      /* ================= FOOTER ================= */
+
+      footer {
+        width: 100%;
+        margin: 0;
+
+        background: linear-gradient(
+          120deg,
+          #061a3a 0%,
+          #082b60 50%,
+          #020d20 100%
+        );
+
+        border-top: 1px solid rgba(0, 153, 255, 0.5);
+        box-shadow: 0 -5px 25px rgba(0, 102, 255, 0.2);
+      }
+
+      .footer-container {
+        width: 100%;
+
+        max-width: 1100px;
+
+        margin: 0 auto;
+
+        padding: 50px 35px 40px;
+
+        display: grid;
+
+        grid-template-columns: 1.6fr 0.8fr 1.4fr;
+
+        gap: 70px;
+      }
+
+      .footer-title {
+        font-family: Georgia, serif;
+
+        font-size: 32px;
+
+        font-weight: bold;
+
+        color: #e8eaef;
+
+        margin-bottom: 18px;
+      }
+
+      .footer-description {
+        max-width: 500px;
+
+        color: #dae3ef;
+
+        font-size: 14px;
+
+        line-height: 1.8;
+      }
+
+      .footer-column h3 {
+        font-size: 17px;
+
+        color: #e8e7e7;
+
+        margin-bottom: 18px;
+      }
+
+      .footer-column a {
+        display: block;
+
+        width: fit-content;
+
+        margin-bottom: 10px;
+
+        color: #dde1e6;
+
+        text-decoration: none;
+
+        font-size: 14px;
+
+        transition: 0.3s;
+      }
+
+      .footer-column a:hover {
+        color: #f5f4ff;
+
+        transform: translateX(3px);
+      }
+
+      .footer-column p {
+        color: #dde2e9;
+
+        font-size: 14px;
+
+        line-height: 1.7;
+
+        margin-bottom: 7px;
+      }
+
+      .footer-bottom {
+        width: 100%;
+
+        max-width: 1100px;
+
+        margin: 0 auto;
+
+        padding: 20px 35px;
+
+        border-top: 1px solid rgba(86, 62, 217, 0.18);
+
+        text-align: center;
+
+        color: #647a98;
+
+        font-size: 13px;
+      }
+
+      /* =========================================
+         RESPONSIVE BREAKPOINTS
+         (large -> small)
+      ========================================= */
+
+      /* ---------- Laptop / small desktop (<= 1200px) ---------- */
+      @media (max-width: 1200px) {
+        .footer-container {
+          gap: 45px;
+        }
+
+        .message-section {
+          gap: 45px;
+        }
+      }
+
+      /* ---------- Tablet landscape & below (<= 992px) ---------- */
+      /* Menu becomes hamburger dropdown here */
+      @media (max-width: 992px) {
+        .top-header {
+          height: 75px;
+        }
+
+        .navbar-logo {
+          width: 55px;
+          height: 55px;
+        }
+
+        .navbar-logo img {
+          width: 50px;
+          height: 50px;
+        }
+
+        .nav-container {
+          position: relative;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 12px);
+          left: 0;
+          right: 0;
+
+          flex: none;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: flex-start;
+          gap: 0;
+
+          margin: 0;
+          padding: 8px 0;
+
+          background: rgba(20, 24, 60, 0.96);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+
+          border-radius: 14px;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+          /* hidden by default */
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-10px);
+          pointer-events: none;
+
+          transition:
+            opacity 0.25s ease,
+            transform 0.25s ease,
+            visibility 0.25s ease;
+        }
+
+        .nav-links.open {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+
+        .nav-links a {
+          font-size: 17px;
+          padding: 14px 22px;
+          white-space: normal;
+        }
+
+        .nav-links a:hover {
+          transform: none;
+          background: rgba(255, 255, 255, 0.08);
+        }
+
+        .signin {
+          padding: 11px 22px;
+          font-size: 14px;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr 1fr;
+          gap: 35px 40px;
+        }
+
+        .footer-brand {
+          grid-column: 1 / -1;
+        }
+
+        .footer-description {
+          max-width: 100%;
+        }
+      }
+
+      /* ---------- Tablet portrait (<= 768px) ---------- */
+      @media (max-width: 768px) {
+        .contact-cards {
+          margin-bottom: 40px;
+        }
+
+        .message-section {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          padding-bottom: 50px;
+        }
+
+        .footer-container {
+          padding: 40px 25px 30px;
+        }
+
+        .footer-bottom {
+          padding: 18px 25px;
+        }
+      }
+
+      /* ---------- Mobile (<= 600px) ---------- */
+      @media (max-width: 600px) {
+        .top-header {
+          height: 68px;
+          padding: 0 12px;
+        }
+
+        .navbar-logos {
+          gap: 6px;
+        }
+
+        .navbar-logo {
+          width: 46px;
+          height: 46px;
+        }
+
+        .navbar-logo img {
+          width: 42px;
+          height: 42px;
+        }
+
+        .nav-right {
+          gap: 8px;
+        }
+
+        .signin {
+          padding: 9px 16px;
+          font-size: 13px;
+          letter-spacing: 0;
+        }
+
+        .menu-toggle {
+          width: 40px;
+          height: 40px;
+        }
+
+        .contact-cards {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding: 0 16px;
+        }
+
+        .contact-card {
+          padding: 24px 16px;
+        }
+
+        .message-section {
+          padding: 0 16px 45px;
+        }
+
+        .message-form input,
+        .message-form textarea {
+          font-size: 16px; /* stops iOS auto-zoom on focus */
+        }
+
+        .message-form textarea {
+          height: 130px;
+        }
+
+        .send-btn {
+          width: 100%;
+          font-size: 16px;
+          padding: 14px 20px;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding: 35px 20px 25px;
+        }
+
+        .footer-title {
+          font-size: 28px;
+        }
+
+        .footer-bottom {
+          padding: 16px 20px;
+          font-size: 12px;
+        }
+      }
+
+      /* ---------- Small mobile (<= 400px) ---------- */
+      @media (max-width: 400px) {
+        .navbar-logo {
+          width: 40px;
+          height: 40px;
+        }
+
+        .navbar-logo img {
+          width: 36px;
+          height: 36px;
+        }
+
+        .signin {
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+
+        .contact-header {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+
+        .footer-title {
+          font-size: 25px;
+        }
+      }
+
+      /* ---------- Landscape phones (short screens) ---------- */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .top-header {
+          height: 60px;
+        }
+
+        .nav-links {
+          max-height: calc(100vh - 80px);
+          overflow-y: auto;
+        }
+      }
+
+      /* ---------- Large screens (>= 1600px) ---------- */
+      @media (min-width: 1600px) {
+        .contact-cards,
+        .message-section {
+          max-width: 1150px;
+        }
+
+        .contact-header p {
+          font-size: 17px;
+        }
+      }
+
+      /* Respect users who prefer less motion */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- FULL SCREEN IMAGE BACKGROUND -->
+    <div class="image-background">
+      <img
+        src="https://ik.imagekit.io/b8x4oexr9/college-website/images/1.png"
+        alt="Background"
+      />
+      <div class="image-overlay"></div>
+    </div>
+
+    <header class="top-header">
+      <div class="nav-container">
+        <!-- LEFT : TWO LOGOS -->
+        <div class="navbar-logos">
+          <div class="navbar-logo">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/mcwlogo.png"
+              alt="College Logo"
+            />
+          </div>
+
+          <div class="navbar-logo">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/logo3.png"
+              alt="MI Club Logo"
+            />
+          </div>
+        </div>
+
+        <!-- CENTER : MENU -->
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="events.html">Events</a>
+          <a href="staff.html">Faculties</a>
+          <a href="council.html">Council members</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <!-- RIGHT : SIGN IN + HAMBURGER -->
+        <div class="nav-right">
+          <a href="signin.html" class="signin">Sign In →</a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= CONTACT HEADER ================= -->
+
+    <section class="contact-header">
+      <h1>Contact Us</h1>
+
+      <p>
+        Have questions regarding registration, events, or other information?
+        Reach out to the MI CLUB organizing team — we're happy to help!
+      </p>
+    </section>
+
+    <!-- ================= CONTACT CARDS ================= -->
+
+    <section class="contact-cards">
+      <!-- EMAIL -->
+
+      <div class="contact-card">
+        <div class="icon">✉</div>
+
+        <h3>Email</h3>
+
+        <p>
+          <a href="mailto:csmcw01@gmail.com">csmcw01@gmail.com</a>
+        </p>
+      </div>
+
+      <!-- PHONE -->
+
+      <div class="contact-card">
+        <div class="icon">☎</div>
+
+        <h3>Phone</h3>
+
+        <p>
+          <a href="tel:+919894636960">+91 98946 36960</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FEEDBACK ================= -->
+
+    <section class="message-section">
+      <div class="feedback-box">
+        <h2>Feedback</h2>
+
+        <form class="message-form" id="feedbackForm">
+          <input
+            type="text"
+            id="feedbackName"
+            placeholder="Your Name"
+            required
+          />
+
+          <input
+            type="text"
+            id="feedbackRegister"
+            placeholder="Your Register Number"
+            required
+          />
+
+          <textarea
+            id="feedbackMessage"
+            placeholder="Your Message"
+            required
+          ></textarea>
+
+          <button type="submit" class="send-btn">✈ Send Message</button>
+
+          <div id="feedbackMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================
+                         FOOTER
+    ====================================================== -->
+
+    <footer>
+      <div class="footer-container">
+        <!-- FOOTER BRAND -->
+
+        <div class="footer-brand">
+          <div class="footer-title">MI CLUB</div>
+
+          <p class="footer-description">
+            MI CLUB is a student-focused platform of the Department of Computer
+            Science and Applications that encourages students to learn,
+            innovate, collaborate and showcase their talents.
+          </p>
+        </div>
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+
+          <a href="index.html">Home</a>
+
+          <a href="about.html">About</a>
+
+          <a href="events.html">Events</a>
+
+          <a href="staff.html">Faculties</a>
+
+          <a href="council.html">Council members</a>
+
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <!-- CONTACT INFO -->
+
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+
+          <p>Department of Computer Science and Applications</p>
+
+          <p>Mangayarkarasi College of Arts and Science for Women</p>
+
+          <p>Paravai, Madurai.</p>
+        </div>
+      </div>
+
+      <!-- COPYRIGHT -->
+
+      <div class="footer-bottom">© 2026 MI CLUB. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+      /* ================= MOBILE MENU ================= */
+
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      function setMenu(open) {
+        navLinks.classList.toggle("open", open);
+        menuToggle.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      menuToggle.addEventListener("click", function () {
+        setMenu(!navLinks.classList.contains("open"));
+      });
+
+      // Close menu after tapping a link
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenu(false);
+        });
+      });
+
+      // Close menu when tapping outside
+      document.addEventListener("click", function (e) {
+        if (
+          !navLinks.contains(e.target) &&
+          !menuToggle.contains(e.target) &&
+          navLinks.classList.contains("open")
+        ) {
+          setMenu(false);
+        }
+      });
+
+      // Close menu on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setMenu(false);
+      });
+
+      // Reset when resizing back to desktop
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 992) setMenu(false);
+      });
+
+      /* ================= FEEDBACK FORM ================= */
+
+      const API = "https://mi-club-backend-9poz.onrender.com";
+
+      document
+        .getElementById("feedbackForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("feedbackName").value.trim();
+
+          const registerNumber = document
+            .getElementById("feedbackRegister")
+            .value.trim();
+
+          const message = document
+            .getElementById("feedbackMessage")
+            .value.trim();
+
+          const feedbackMsg = document.getElementById("feedbackMsg");
+
+          if (!name || !registerNumber || !message) {
+            feedbackMsg.textContent = "❌ Please fill all fields.";
+
+            feedbackMsg.style.color = "red";
+            return;
+          }
+
+          try {
+            const response = await fetch(API + "/feedback", {
+              method: "POST",
+
+              headers: {
+                "Content-Type": "application/json",
+              },
+
+              body: JSON.stringify({
+                name,
+                registerNumber,
+                message,
+              }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              feedbackMsg.textContent =
+                "❌ " + (data.message || "Feedback submission failed");
+
+              feedbackMsg.style.color = "white";
+              return;
+            }
+
+            feedbackMsg.textContent = "✅ Feedback submitted successfully!";
+
+            feedbackMsg.style.color = "white";
+
+            document.getElementById("feedbackForm").reset();
+          } catch (error) {
+            console.error("Feedback error:", error);
+
+            feedbackMsg.textContent =
+              "❌ Cannot connect to server. Please make sure backend is running.";
+
+            feedbackMsg.style.color = "red";
+          }
+        });
+    </script>
+  </body>
+</html>

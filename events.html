@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Events | MI CLUB</title>
+
+    <style>
+      /* ================= RESET / BASE ================= */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        color: #202638;
+        overflow-x: hidden;
+
+        background:
+          radial-gradient(
+            circle at 5% 20%,
+            rgba(77, 220, 235, 0.22),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 95% 30%,
+            rgba(116, 144, 255, 0.2),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 50% 80%,
+            rgba(255, 191, 180, 0.2),
+            transparent 35%
+          ),
+          #f4fbfc;
+      }
+
+      /* =========================================
+         FULL SCREEN IMAGE BACKGROUND
+      ========================================= */
+
+      .image-background {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        z-index: -2;
+        overflow: hidden;
+      }
+
+      .image-background img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .image-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(2px);
+      }
+
+      /* =========================================
+         HEADER / NAVBAR
+      ========================================= */
+
+      .top-header {
+        width: 100%;
+        height: 85px;
+
+        display: flex;
+        align-items: center;
+
+        padding: 0 clamp(14px, 3vw, 40px);
+
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        width: 100%;
+        max-width: 1500px;
+
+        margin: 0 auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      /* LEFT - TWO LOGOS */
+
+      .navbar-logos {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .navbar-logo {
+        width: 65px;
+        height: 65px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+      }
+
+      .navbar-logo img {
+        width: 60px;
+        height: 60px;
+
+        object-fit: contain;
+        display: block;
+
+        transition: 0.3s ease;
+      }
+
+      .navbar-logo img:hover {
+        transform: scale(1.08);
+      }
+
+      /* CENTER - NAV LINKS */
+
+      .nav-links {
+        flex: 1;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: clamp(20px, 3.5vw, 55px);
+
+        margin: 0 clamp(10px, 2.5vw, 35px);
+      }
+
+      .nav-links a {
+        text-decoration: none;
+
+        color: #d4d6e1;
+
+        font-size: clamp(15px, 1.5vw, 18px);
+        font-weight: 500;
+
+        white-space: nowrap;
+
+        transition: 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+
+      /* RIGHT - SIGN IN + HAMBURGER */
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .signin {
+        flex-shrink: 0;
+        text-decoration: none;
+
+        background: linear-gradient(135deg, #8bcff2, #8c83e8);
+        color: #ffffff;
+
+        padding: 13px 30px;
+        border-radius: 50px;
+
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid rgba(255, 255, 255, 0.45);
+
+        box-shadow:
+          0 5px 15px rgba(86, 62, 217, 0.2),
+          inset 0 2px 5px rgba(255, 255, 255, 0.3);
+
+        transition: all 0.35s ease;
+      }
+
+      .signin:hover {
+        background: linear-gradient(135deg, #70c8ee, #7568d9);
+        color: #ffffff;
+
+        transform: translateY(-3px) scale(1.04);
+
+        box-shadow:
+          0 9px 22px rgba(86, 62, 217, 0.3),
+          0 0 12px rgba(139, 207, 242, 0.5);
+      }
+
+      .menu-toggle {
+        display: none;
+
+        width: 44px;
+        height: 44px;
+
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 10px;
+
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #ffffff;
+        border-radius: 2px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      .menu-toggle.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .menu-toggle.open span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* =========================================
+         EVENTS SECTION
+      ========================================= */
+
+      .events-section {
+        padding: 22px 6% 80px;
+      }
+
+      .events-title {
+        font-family: Georgia, serif;
+        text-align: center;
+        font-size: clamp(26px, 4vw, 30px);
+        color: #ebeaf1;
+        margin-bottom: 35px;
+      }
+
+      .events-container {
+        max-width: 1000px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      /* cards created by the admin API sit directly in the grid */
+      #admin-events-list {
+        display: contents;
+      }
+
+      .event-card {
+        min-width: 0;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .event-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      /* ---------- EVENT BANNER (IMAGE 1 -> IMAGE 2) ---------- */
+
+      .event-banner {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        position: relative;
+        color: white;
+      }
+
+      .event-banner img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition:
+          opacity 0.8s ease,
+          transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .event-img-one {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .event-img-two {
+        opacity: 0;
+        transform: scale(1.12);
+      }
+
+      .event-card:hover .event-img-one {
+        opacity: 0;
+        transform: scale(1.08);
+      }
+
+      .event-card:hover .event-img-two {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .quiz-banner {
+        background: linear-gradient(135deg, #3867d6, #4b8cf5);
+      }
+
+      .debug-banner {
+        background: linear-gradient(135deg, #0099cc, #16b5df);
+      }
+
+      .paper-banner {
+        background: linear-gradient(135deg, #ee8b70, #f5a28a);
+      }
+
+      .code-banner {
+        background: linear-gradient(135deg, #6c45d9, #8b65ed);
+      }
+
+      .web-banner {
+        background: linear-gradient(135deg, #10a77a, #21c58e);
+      }
+
+      .event-content {
+        padding: 20px;
+        background: #ffffff;
+        position: relative;
+        z-index: 1;
+      }
+
+      .event-content h2 {
+        font-size: clamp(21px, 3vw, 30px);
+        color: #161a23;
+        margin-bottom: 16px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+
+      .event-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 9px;
+        font-size: clamp(15px, 2vw, 20px);
+        color: #000000;
+        line-height: 1.35;
+      }
+
+      .event-info .icon {
+        color: #251c58;
+        font-size: 14px;
+        width: 16px;
+        flex-shrink: 0;
+        margin-top: 0.25em;
+      }
+
+      /* description text from the admin API */
+      .event-content p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #333;
+        margin-top: 6px;
+      }
+
+      .details-btn {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 9px 20px;
+        border: none;
+        border-radius: 20px;
+        background: #241c55;
+        color: white;
+        font-size: 13px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .details-btn:hover {
+        background: #20184b;
+      }
+
+      #admin-events-list > p {
+        grid-column: 1 / -1;
+        text-align: center;
+        color: #ebeaf1;
+      }
+
+      /* =========================================
+         RESPONSIVE BREAKPOINTS (large -> small)
+      ========================================= */
+
+      /* ---------- Tablet landscape (<= 992px): hamburger ---------- */
+      @media (max-width: 992px) {
+        .top-header {
+          height: 75px;
+        }
+
+        .navbar-logo {
+          width: 55px;
+          height: 55px;
+        }
+
+        .navbar-logo img {
+          width: 50px;
+          height: 50px;
+        }
+
+        .nav-container {
+          position: relative;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 12px);
+          left: 0;
+          right: 0;
+
+          flex: none;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: flex-start;
+          gap: 0;
+
+          margin: 0;
+          padding: 8px 0;
+
+          background: rgba(20, 24, 60, 0.96);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+
+          border-radius: 14px;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-10px);
+          pointer-events: none;
+
+          transition:
+            opacity 0.25s ease,
+            transform 0.25s ease,
+            visibility 0.25s ease;
+        }
+
+        .nav-links.open {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+
+        .nav-links a {
+          font-size: 17px;
+          padding: 14px 22px;
+          white-space: normal;
+        }
+
+        .nav-links a:hover {
+          transform: none;
+          background: rgba(255, 255, 255, 0.08);
+        }
+
+        .signin {
+          padding: 11px 22px;
+          font-size: 14px;
+        }
+
+        .events-container {
+          gap: 22px;
+        }
+      }
+
+      /* ---------- Tablet portrait (<= 768px): 1 column ---------- */
+      @media (max-width: 768px) {
+        .events-section {
+          padding: 25px 18px 70px;
+        }
+
+        .events-title {
+          margin-bottom: 30px;
+        }
+
+        .events-container {
+          grid-template-columns: 1fr;
+          max-width: 480px;
+          gap: 22px;
+        }
+      }
+
+      /* ---------- Mobile (<= 600px) ---------- */
+      @media (max-width: 600px) {
+        .top-header {
+          height: 68px;
+          padding: 0 12px;
+        }
+
+        .navbar-logos {
+          gap: 6px;
+        }
+
+        .navbar-logo {
+          width: 46px;
+          height: 46px;
+        }
+
+        .navbar-logo img {
+          width: 42px;
+          height: 42px;
+        }
+
+        .nav-right {
+          gap: 8px;
+        }
+
+        .signin {
+          padding: 9px 16px;
+          font-size: 13px;
+          letter-spacing: 0;
+        }
+
+        .menu-toggle {
+          width: 40px;
+          height: 40px;
+        }
+
+        .events-section {
+          padding: 22px 14px 60px;
+        }
+
+        .event-content {
+          padding: 16px;
+        }
+      }
+
+      /* ---------- Extra small (<= 400px) ---------- */
+      @media (max-width: 400px) {
+        .navbar-logo {
+          width: 40px;
+          height: 40px;
+        }
+
+        .navbar-logo img {
+          width: 36px;
+          height: 36px;
+        }
+
+        .signin {
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+      }
+
+      /* ---------- Landscape phones (short screens) ---------- */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .top-header {
+          height: 60px;
+        }
+
+        .nav-links {
+          max-height: calc(100vh - 80px);
+          overflow-y: auto;
+        }
+      }
+
+      /* ---------- Large screens (>= 1600px) ---------- */
+      @media (min-width: 1600px) {
+        .events-container {
+          max-width: 1200px;
+        }
+      }
+
+      /* Touch screens have no hover: keep image 1 visible */
+      @media (hover: none) {
+        .event-card:hover {
+          transform: none;
+        }
+
+        .event-card:hover .event-img-one {
+          opacity: 1;
+          transform: scale(1);
+        }
+
+        .event-card:hover .event-img-two {
+          opacity: 0;
+          transform: scale(1.12);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- FULL SCREEN IMAGE BACKGROUND -->
+    <div class="image-background">
+      <img
+        src="https://ik.imagekit.io/b8x4oexr9/college-website/images/1.png"
+        alt="Background"
+      />
+      <div class="image-overlay"></div>
+    </div>
+
+    <header class="top-header">
+      <div class="nav-container">
+        <!-- LEFT : TWO LOGOS -->
+        <div class="navbar-logos">
+          <div class="navbar-logo">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/mcwlogo.png"
+              alt="College Logo"
+            />
+          </div>
+
+          <div class="navbar-logo">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/logo3.png"
+              alt="MI Club Logo"
+            />
+          </div>
+        </div>
+
+        <!-- CENTER : MENU -->
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="events.html">Events</a>
+          <a href="staff.html">Faculties</a>
+          <a href="council.html">Council members</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <!-- RIGHT : SIGN IN + HAMBURGER -->
+        <div class="nav-right">
+          <a href="signin.html" class="signin">Sign In →</a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="events-section">
+      <h1 class="events-title">𝐄𝐕𝐄𝐍𝐓𝐒</h1>
+
+      <div class="events-container">
+        <!-- 1. QUIZ -->
+        <div class="event-card">
+          <div class="event-banner quiz-banner">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/Quiz.png.png?updatedAt=1796710939419"
+              class="event-img-one"
+              alt="Quiz Event"
+            />
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/quiz.png?updatedAt=1796710953614"
+              class="event-img-two"
+              alt="Quiz Event"
+            />
+          </div>
+          <div class="event-content">
+            <h2>𝑸𝑼𝑰𝒁</h2>
+            <div class="event-info">
+              <span class="icon">⌖</span><span>Seminar Hall</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">◷</span><span>10:30 AM - 12:30 PM</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">♧</span><span>Team: Max 2 Participants</span>
+            </div>
+            <a href="Quiz.html" class="details-btn">Details</a>
+          </div>
+        </div>
+
+        <!-- 2. DEBUGGING -->
+        <div class="event-card">
+          <div class="event-banner debug-banner">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/Debugging.png.png?updatedAt=1796710955504"
+              class="event-img-one"
+              alt="Debugging Event"
+            />
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/debug.png?updatedAt=1796710963888"
+              class="event-img-two"
+              alt="Debugging Event"
+            />
+          </div>
+          <div class="event-content">
+            <h2>𝑫𝑬𝑩𝑼𝑮𝑮𝑰𝑵𝑮</h2>
+            <div class="event-info">
+              <span class="icon">⌖</span><span>Computer Lab</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">◷</span><span>10:30 AM - 12:30 PM</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">♧</span><span>Team: Max 2 Participants</span>
+            </div>
+            <a href="debugging.html" class="details-btn">Details</a>
+          </div>
+        </div>
+
+        <!-- 3. PAPER PRESENTATION -->
+        <div class="event-card">
+          <div class="event-banner paper-banner">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/Paper%20Presentation.png.png?updatedAt=1796710962620"
+              class="event-img-one"
+              alt="Paper Presentation Event"
+            />
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/ppt.png?updatedAt=1796710948767"
+              class="event-img-two"
+              alt="Paper Presentation Event"
+            />
+          </div>
+          <div class="event-content">
+            <h2>𝑷𝑨𝑷𝑬𝑹 𝑷𝑹𝑬𝑺𝑬𝑵𝑻𝑨𝑻𝑰𝑶𝑵</h2>
+            <div class="event-info">
+              <span class="icon">⌖</span><span>Auditorium</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">◷</span><span>01:00 PM - 03:00 PM</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">♧</span><span>Team: Max 2 Participants</span>
+            </div>
+            <a href="ppt.html" class="details-btn">Details</a>
+          </div>
+        </div>
+
+        <!-- 4. CODE RELAY -->
+        <div class="event-card">
+          <div class="event-banner code-banner">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/Code%20Relay.png.png?updatedAt=1796710957148"
+              class="event-img-one"
+              alt="Code Relay Event"
+            />
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/cd.png?updatedAt=1796710963735"
+              class="event-img-two"
+              alt="Code Relay Event"
+            />
+          </div>
+          <div class="event-content">
+            <h2>𝑪𝑶𝑫𝑬 𝑹𝑬𝑳𝑨𝒀</h2>
+            <div class="event-info">
+              <span class="icon">⌖</span><span>Computer Lab</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">◷</span><span>01:00 PM - 03:00 PM</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">♧</span><span>Team: Max 3 Participants</span>
+            </div>
+            <a href="code%20relay.html" class="details-btn">Details</a>
+          </div>
+        </div>
+
+        <!-- 5. WEB DEVELOPMENT -->
+        <div class="event-card">
+          <div class="event-banner web-banner">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/web&logo%20designing.png.png?updatedAt=1796710962680"
+              class="event-img-one"
+              alt="Web Development and Logo Designing Event"
+            />
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/web.png?updatedAt=1796710966685"
+              class="event-img-two"
+              alt="Web Development and Logo Designing Event"
+            />
+          </div>
+          <div class="event-content">
+            <h2>𝑾𝒆𝒃 𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒎𝒆𝒏𝒕 & 𝑳𝒐𝒈𝒐 𝑫𝒆𝒔𝒊𝒈𝒏𝒊𝒏𝒈</h2>
+            <div class="event-info">
+              <span class="icon">⌖</span><span>Computer Lab</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">◷</span><span>10:30 AM - 12:30 PM</span>
+            </div>
+            <div class="event-info">
+              <span class="icon">♧</span><span>Team: Max 2 Participants</span>
+            </div>
+            <a href="webdesign.html" class="details-btn">Details</a>
+          </div>
+        </div>
+
+        <!-- EVENTS ADDED FROM ADMIN (loaded by script) -->
+        <div id="admin-events-list"></div>
+      </div>
+    </section>
+
+    <script>
+      /* ================= MOBILE MENU ================= */
+
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      function setMenu(open) {
+        navLinks.classList.toggle("open", open);
+        menuToggle.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      menuToggle.addEventListener("click", function () {
+        setMenu(!navLinks.classList.contains("open"));
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenu(false);
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (
+          !navLinks.contains(e.target) &&
+          !menuToggle.contains(e.target) &&
+          navLinks.classList.contains("open")
+        ) {
+          setMenu(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setMenu(false);
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 992) setMenu(false);
+      });
+
+      /* ================= ADMIN EVENTS ================= */
+
+      // Escapes text coming from the API before it is put into the page
+      function esc(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      async function loadAdminEvents() {
+        const container = document.getElementById("admin-events-list");
+
+        try {
+          const response = await fetch(
+            "https://mi-club-backend-9poz.onrender.com/api/public/events",
+          );
+
+          if (!response.ok) {
+            throw new Error("Unable to load events");
+          }
+
+          const events = await response.json();
+
+          container.innerHTML = "";
+
+          events.forEach((event) => {
+            const card = document.createElement("div");
+            card.className = "event-card";
+
+            const image = event.image || "";
+
+            card.innerHTML = `
+        <div class="event-banner">
+          <img src="${esc(image)}" alt="${esc(event.name)}"
+               onerror="this.style.display='none'">
+        </div>
+
+        <div class="event-content">
+          <h2>${esc(event.name || "Event")}</h2>
+
+          <div class="event-info">
+            <span class="icon">⌖</span>
+            <span>${esc(event.venue || "Venue not announced")}</span>
+          </div>
+
+          <div class="event-info">
+            <span class="icon">◷</span>
+            <span>${esc(event.event_time || "Time not announced")}</span>
+          </div>
+
+          <div class="event-info">
+            <span class="icon">♧</span>
+            <span>${esc(event.team_info || "Team details not announced")}</span>
+          </div>
+
+          <p>${esc(event.description || "")}</p>
+
+          ${
+            event.details_url
+              ? `<a href="${esc(event.details_url)}" class="details-btn">Details</a>`
+              : ""
+          }
+        </div>
+      `;
+
+            container.appendChild(card);
+          });
+        } catch (error) {
+          console.error("Events loading error:", error);
+          container.innerHTML = "<p>Unable to load events.</p>";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", loadAdminEvents);
+    </script>
+  </body>
+</html>

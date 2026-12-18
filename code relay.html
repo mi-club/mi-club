@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Code Relay | MI CLUB</title>
+
+    <style>
+      /* ================= RESET / BASE ================= */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        color: #202638;
+        overflow-x: hidden;
+
+        background:
+          radial-gradient(
+            circle at 5% 20%,
+            rgba(77, 220, 235, 0.22),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 95% 30%,
+            rgba(116, 144, 255, 0.2),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 50% 80%,
+            rgba(255, 191, 180, 0.2),
+            transparent 35%
+          ),
+          #f4fbfc;
+      }
+
+      /* =========================================
+         FULL SCREEN IMAGE BACKGROUND
+      ========================================= */
+
+      .image-background {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        z-index: -2;
+        overflow: hidden;
+      }
+
+      .image-background img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .image-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(2px);
+      }
+
+      /* =========================================
+         HEADER / NAVBAR
+      ========================================= */
+
+      .top-header {
+        width: 100%;
+        height: 85px;
+
+        display: flex;
+        align-items: center;
+
+        padding: 0 clamp(14px, 3vw, 40px);
+
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        width: 100%;
+        max-width: 1500px;
+
+        margin: 0 auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      /* LEFT - TWO LOGOS */
+
+      .navbar-logos {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .navbar-logo {
+        width: 65px;
+        height: 65px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+      }
+
+      .navbar-logo img {
+        width: 60px;
+        height: 60px;
+
+        object-fit: contain;
+        display: block;
+
+        transition: 0.3s ease;
+      }
+
+      .navbar-logo img:hover {
+        transform: scale(1.08);
+      }
+
+      /* CENTER - NAV LINKS */
+
+      .nav-links {
+        flex: 1;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: clamp(20px, 3.5vw, 55px);
+
+        margin: 0 clamp(10px, 2.5vw, 35px);
+      }
+
+      .nav-links a {
+        text-decoration: none;
+
+        color: #d4d6e1;
+
+        font-size: clamp(15px, 1.5vw, 18px);
+        font-weight: 500;
+
+        white-space: nowrap;
+
+        transition: 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+
+      /* RIGHT - SIGN IN + HAMBURGER */
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .signin {
+        flex-shrink: 0;
+        text-decoration: none;
+
+        background: linear-gradient(135deg, #8bcff2, #8c83e8);
+        color: #ffffff;
+
+        padding: 13px 30px;
+        border-radius: 50px;
+
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid rgba(255, 255, 255, 0.45);
+
+        box-shadow:
+          0 5px 15px rgba(86, 62, 217, 0.2),
+          inset 0 2px 5px rgba(255, 255, 255, 0.3);
+
+        transition: all 0.35s ease;
+      }
+
+      .signin:hover {
+        background: linear-gradient(135deg, #70c8ee, #7568d9);
+        color: #ffffff;
+
+        transform: translateY(-3px) scale(1.04);
+
+        box-shadow:
+          0 9px 22px rgba(86, 62, 217, 0.3),
+          0 0 12px rgba(139, 207, 242, 0.5);
+      }
+
+      .menu-toggle {
+        display: none;
+
+        width: 44px;
+        height: 44px;
+
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 10px;
+
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #ffffff;
+        border-radius: 2px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      .menu-toggle.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .menu-toggle.open span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* =========================================
+         EVENT DETAIL
+      ========================================= */
+
+      .detail-wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 36px 6% 80px;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 8px 16px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.85);
+        color: #563ed9;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .back-link:hover {
+        background: #ffffff;
+        text-decoration: underline;
+      }
+
+      .event-banner {
+        width: 100%;
+        aspect-ratio: 16 / 6;
+        border-radius: 18px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        background: linear-gradient(135deg, #3867d6, #4b8cf5);
+      }
+
+      .event-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .banner-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.55),
+          transparent 60%
+        );
+        display: flex;
+        align-items: flex-end;
+        padding: clamp(14px, 3vw, 22px);
+      }
+
+      .banner-overlay h1 {
+        color: #fff;
+        font-size: clamp(20px, 4vw, 28px);
+      }
+
+      .info-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 22px;
+        margin-top: 24px;
+        background: #fff;
+        border-radius: 14px;
+        padding: 18px 22px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #444;
+        line-height: 1.4;
+      }
+
+      .info-item .icon {
+        color: #563ed9;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+
+      .section-title {
+        margin-top: 36px;
+        margin-bottom: 16px;
+        font-family: Georgia, serif;
+        font-size: clamp(19px, 3vw, 22px);
+        font-weight: 800;
+        color: #f4f5f7;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+      }
+
+      /* ===== INCHARGE CARDS ===== */
+
+      .incharge-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .incharge-card {
+        width: 100%;
+        min-width: 0;
+        background: white;
+        padding: 22px 18px;
+        border-radius: 18px;
+        border-top: 5px solid #6366f1;
+        box-shadow: 0 8px 25px rgba(79, 70, 229, 0.15);
+        text-align: center;
+        transition: 0.3s ease;
+      }
+
+      .incharge-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(79, 70, 229, 0.25);
+      }
+
+      .incharge-card img {
+        width: 130px;
+        height: 130px;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto 16px;
+        border: 5px solid #e0e7ff;
+      }
+
+      .incharge-card h3 {
+        font-family: Georgia, serif;
+        font-weight: 700;
+        font-size: 17px;
+        color: #1e1b4b;
+        margin-bottom: 6px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .incharge-card p {
+        font-family: "Trebuchet MS", sans-serif;
+        font-size: 13px;
+        color: #7c3aed;
+        font-weight: 700;
+      }
+
+      /* ===== RULES ===== */
+
+      .rules-list {
+        background: #fff;
+        border-radius: 14px;
+        padding: 24px 26px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        list-style: none;
+      }
+
+      .rules-list li {
+        position: relative;
+        padding-left: 22px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .rules-list li:last-child {
+        margin-bottom: 0;
+      }
+
+      .rules-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #563ed9;
+      }
+
+      .register-btn {
+        display: inline-block;
+        margin-top: 32px;
+        padding: 13px 30px;
+        border-radius: 24px;
+        background: #563ed9;
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        text-align: center;
+        box-shadow: 0 6px 18px rgba(86, 62, 217, 0.35);
+      }
+
+      .register-btn:hover {
+        background: #4028b5;
+      }
+
+      /* =========================================
+         RESPONSIVE BREAKPOINTS (large -> small)
+      ========================================= */
+
+      /* ---------- Tablet landscape (<= 992px): hamburger ---------- */
+      @media (max-width: 992px) {
+        .top-header {
+          height: 75px;
+        }
+
+        .navbar-logo {
+          width: 55px;
+          height: 55px;
+        }
+
+        .navbar-logo img {
+          width: 50px;
+          height: 50px;
+        }
+
+        .nav-container {
+          position: relative;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 12px);
+          left: 0;
+          right: 0;
+
+          flex: none;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: flex-start;
+          gap: 0;
+
+          margin: 0;
+          padding: 8px 0;
+
+          background: rgba(20, 24, 60, 0.96);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+
+          border-radius: 14px;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-10px);
+          pointer-events: none;
+
+          transition:
+            opacity 0.25s ease,
+            transform 0.25s ease,
+            visibility 0.25s ease;
+        }
+
+        .nav-links.open {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+
+        .nav-links a {
+          font-size: 17px;
+          padding: 14px 22px;
+          white-space: normal;
+        }
+
+        .nav-links a:hover {
+          transform: none;
+          background: rgba(255, 255, 255, 0.08);
+        }
+
+        .signin {
+          padding: 11px 22px;
+          font-size: 14px;
+        }
+      }
+
+      /* ---------- Tablet portrait (<= 768px) ---------- */
+      @media (max-width: 768px) {
+        .detail-wrap {
+          padding: 28px 18px 60px;
+        }
+
+        .event-banner {
+          aspect-ratio: 16 / 8;
+        }
+      }
+
+      /* ---------- Mobile (<= 600px) ---------- */
+      @media (max-width: 600px) {
+        .top-header {
+          height: 68px;
+          padding: 0 12px;
+        }
+
+        .navbar-logos {
+          gap: 6px;
+        }
+
+        .navbar-logo {
+          width: 46px;
+          height: 46px;
+        }
+
+        .navbar-logo img {
+          width: 42px;
+          height: 42px;
+        }
+
+        .nav-right {
+          gap: 8px;
+        }
+
+        .signin {
+          padding: 9px 16px;
+          font-size: 13px;
+          letter-spacing: 0;
+        }
+
+        .menu-toggle {
+          width: 40px;
+          height: 40px;
+        }
+
+        .detail-wrap {
+          padding: 22px 14px 50px;
+        }
+
+        .event-banner {
+          aspect-ratio: 16 / 9;
+          border-radius: 14px;
+        }
+
+        .info-row {
+          flex-direction: column;
+          gap: 12px;
+          padding: 16px 18px;
+        }
+
+        .section-title {
+          margin-top: 30px;
+        }
+
+        .incharge-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
+        .rules-list {
+          padding: 20px 18px;
+        }
+
+        .register-btn {
+          display: block;
+          width: 100%;
+          padding: 14px 20px;
+        }
+      }
+
+      /* ---------- Extra small (<= 400px) ---------- */
+      @media (max-width: 400px) {
+        .navbar-logo {
+          width: 40px;
+          height: 40px;
+        }
+
+        .navbar-logo img {
+          width: 36px;
+          height: 36px;
+        }
+
+        .signin {
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+      }
+
+      /* ---------- Landscape phones (short screens) ---------- */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .top-header {
+          height: 60px;
+        }
+
+        .nav-links {
+          max-height: calc(100vh - 80px);
+          overflow-y: auto;
+        }
+      }
+
+      /* Touch screens have no hover: don't lift cards on tap */
+      @media (hover: none) {
+        .incharge-card:hover {
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- FULL SCREEN IMAGE BACKGROUND -->
+    <div class="image-background">
+      <img
+        src="https://ik.imagekit.io/b8x4oexr9/college-website/images/1.png"
+        alt="Background"
+      />
+      <div class="image-overlay"></div>
+    </div>
+
+    <header class="top-header">
+      <div class="nav-container">
+        <!-- LEFT : TWO LOGOS -->
+        <div class="navbar-logos">
+          <div class="navbar-logo">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/mcwlogo.png"
+              alt="College Logo"
+            />
+          </div>
+
+          <div class="navbar-logo">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/logo3.png"
+              alt="MI Club Logo"
+            />
+          </div>
+        </div>
+
+        <!-- CENTER : MENU -->
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="events.html">Events</a>
+          <a href="staff.html">Faculties</a>
+          <a href="council.html">Council members</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <!-- RIGHT : SIGN IN + HAMBURGER -->
+        <div class="nav-right">
+          <a href="signin.html" class="signin">Sign In →</a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="detail-wrap">
+      <a href="events.html" class="back-link">&larr; Back to Events</a>
+
+      <div class="event-banner code-banner">
+        <img
+          src="https://ik.imagekit.io/b8x4oexr9/college-website/images/cd.png?updatedAt=1796710963735"
+          alt="Code Relay Event"
+        />
+        <div class="banner-overlay">
+          <h1>Code Relay</h1>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-item">
+          <span class="icon">&#8982;</span><span>Computer Lab</span>
+        </div>
+        <div class="info-item">
+          <span class="icon">&#9199;</span><span>01:00 PM - 03:00 PM</span>
+        </div>
+        <div class="info-item">
+          <span class="icon">&#9827;</span><span>Team: Max 3 Participants</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Rules &amp; Guidelines</h2>
+      <ul class="rules-list">
+        <li>Each team must have a maximum of 3 participants.</li>
+        <li>Team members will code in relay — one member codes at a time.</li>
+        <li>
+          A set of programming problems must be solved within the time limit.
+        </li>
+        <li>Switching members mid-problem is not allowed unless instructed.</li>
+        <li>Evaluation is based on the number of problems solved correctly.</li>
+      </ul>
+
+      <h2 class="section-title">Event Incharges</h2>
+      <div class="incharge-grid">
+        <div class="incharge-card" style="border-top-color: #6366f1">
+          <img
+            src="https://ik.imagekit.io/b8x4oexr9/college-website/images/stafff8.png"
+            alt="incharge 1"
+          />
+          <h3>Mrs.J.Sunitha John M.C.A.,M.Phil.,(Ph.D)</h3>
+        </div>
+        <div class="incharge-card" style="border-top-color: #ec4899">
+          <img
+            src="https://ik.imagekit.io/b8x4oexr9/college-website/images/staff13%20(2).png"
+            alt="incharge 1"
+          />
+          <h3>Ms. V. Guna Nandhini M.Sc.,(Ph.D).,</h3>
+        </div>
+      </div>
+      <a
+        href="https://forms.google.com/PASTE-YOUR-FORM-LINK-HERE"
+        class="register-btn"
+        target="_blank"
+        rel="noopener"
+        >Register for this event &rarr;</a
+      >
+    </div>
+
+    <script>
+      /* ================= MOBILE MENU ================= */
+
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      function setMenu(open) {
+        navLinks.classList.toggle("open", open);
+        menuToggle.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      menuToggle.addEventListener("click", function () {
+        setMenu(!navLinks.classList.contains("open"));
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenu(false);
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (
+          !navLinks.contains(e.target) &&
+          !menuToggle.contains(e.target) &&
+          navLinks.classList.contains("open")
+        ) {
+          setMenu(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setMenu(false);
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 992) setMenu(false);
+      });
+    </script>
+  </body>
+</html>

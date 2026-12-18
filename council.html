@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Council Members</title>
+    <link rel="stylesheet" href="council.css" />
+  </head>
+
+  <body>
+    <!-- FULL SCREEN IMAGE BACKGROUND -->
+    <div class="image-background">
+      <img
+        src="https://ik.imagekit.io/b8x4oexr9/college-website/images/1.png"
+        alt="Background"
+      />
+      <div class="image-overlay"></div>
+    </div>
+
+    <header class="top-header">
+      <div class="nav-container">
+        <!-- LEFT : TWO LOGOS -->
+        <div class="navbar-logos">
+          <div class="navbar-logo">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/mcwlogo.png"
+              alt="College Logo"
+            />
+          </div>
+
+          <div class="navbar-logo">
+            <img
+              src="https://ik.imagekit.io/b8x4oexr9/college-website/images/logo3.png"
+              alt="MI Club Logo"
+            />
+          </div>
+        </div>
+
+        <!-- CENTER : MENU -->
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="events.html">Events</a>
+          <a href="staff.html">Faculties</a>
+          <a href="council.html">Council members</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <!-- RIGHT : SIGN IN -->
+        <div class="nav-right">
+          <a href="signin.html" class="signin">Sign In →</a>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="council-section">
+      <div class="heading">
+        <h1>𝑺𝒕𝒖𝒅𝒆𝒏𝒕 𝑪𝒐𝒖𝒏𝒄𝒊𝒍 𝑴𝒆𝒎𝒃𝒆𝒓𝒔</h1>
+      </div>
+
+      <div class="members-container">
+        <!-- Member 1 -->
+        <div class="member-card">
+          <img
+            src="https://ik.imagekit.io/b8x4oexr9/college-website/images/member1%20(2).png"
+            alt="Council Member"
+          />
+
+          <div class="member-info">
+            <h2>S.Lathifa</h2>
+            <h3>Department-Chairman</h3>
+            <p>
+              Provides leadership and guidance for the overall development of
+              the institution.
+            </p>
+          </div>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="member-card">
+          <img
+            src="https://ik.imagekit.io/b8x4oexr9/college-website/images/member2%20(2).png"
+            alt="Council Member"
+          />
+
+          <div class="member-info">
+            <h2>P. Priya dharshini</h2>
+            <h3>Department-Vice Chairman</h3>
+            <p>
+              Supports academic activities and helps maintain discipline and
+              student development.
+            </p>
+          </div>
+        </div>
+
+        <!-- Member 3 -->
+        <div class="member-card">
+          <img
+            src="https://ik.imagekit.io/b8x4oexr9/college-website/images/member3%20(2).png"
+            alt="Council Member"
+          />
+
+          <div class="member-info">
+            <h2>P. Jaya shree</h2>
+            <h3>Department-Secretary</h3>
+            <p>
+              Coordinates student activities and encourages participation in
+              academic and cultural events.
+            </p>
+          </div>
+        </div>
+
+        <!-- Member 4 -->
+        <div class="member-card">
+          <img
+            src="https://ik.imagekit.io/b8x4oexr9/college-website/images/member4%20(2).png"
+            alt="Council Member"
+          />
+
+          <div class="member-info">
+            <h2>J. Kalpana</h2>
+            <h3>Department-Join Secretary</h3>
+            <p>
+              Organizes council activities and works closely with students and
+              faculty members.
+            </p>
+          </div>
+        </div>
+        <div id="admin-council-list" style="display: contents"></div>
+      </div>
+    </section>
+    <script>
+      async function loadAdminCouncil() {
+        const container = document.getElementById("admin-council-list");
+
+        try {
+          const response = await fetch(
+            "https://mi-club-backend-9poz.onrender.com/api/public/council",
+          );
+
+          if (!response.ok) {
+            throw new Error("Failed to load council members");
+          }
+
+          const councilList = await response.json();
+
+          container.innerHTML = "";
+
+          councilList.forEach((member) => {
+            const card = document.createElement("div");
+            card.className = "member-card";
+
+            const img = document.createElement("img");
+            img.src = member.image;
+            img.alt = member.name;
+
+            const info = document.createElement("div");
+            info.className = "member-info";
+
+            const name = document.createElement("h2");
+            name.textContent = member.name;
+
+            const designation = document.createElement("h3");
+            designation.textContent = member.designation;
+
+            const description = document.createElement("p");
+            description.textContent = member.description || "";
+
+            info.append(name, designation, description);
+            card.append(img, info);
+            container.appendChild(card);
+          });
+        } catch (error) {
+          console.error("Council loading error:", error);
+        }
+      }
+
+      loadAdminCouncil();
+    </script>
+    <script>
+      /* ================= MOBILE MENU ================= */
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      function setMenu(open) {
+        navLinks.classList.toggle("open", open);
+        menuToggle.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      menuToggle.addEventListener("click", function () {
+        setMenu(!navLinks.classList.contains("open"));
+      });
+
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenu(false);
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (
+          !navLinks.contains(e.target) &&
+          !menuToggle.contains(e.target) &&
+          navLinks.classList.contains("open")
+        ) {
+          setMenu(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setMenu(false);
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 992) setMenu(false);
+      });
+    </script>
+  </body>
+</html>
