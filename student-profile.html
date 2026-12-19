@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>MI Club Student Profile</title>
     <style>
+      * {
+        box-sizing: border-box;
+      }
       body {
+        margin: 0;
+        min-height: 100vh;
         font-family: Arial;
         background: linear-gradient(135deg, #d7f7fa, #f8f4fa, #e3eaff);
         padding: 25px;
@@ -29,6 +34,44 @@
         line-height: 1.8;
         margin: 20px;
       }
+      .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .msg {
+        text-align: center;
+        color: #444;
+        line-height: 1.6;
+        padding: 14px 6px;
+      }
+      .msg.error {
+        color: #b42318;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 12px;
+        }
+        .box {
+          padding: 18px 14px;
+          border-radius: 16px;
+        }
+        .title {
+          font-size: 24px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        .student {
+          margin: 14px 4px;
+          font-size: 14px;
+        }
+        .table th,
+        .table td {
+          padding: 8px;
+          font-size: 13px;
+          white-space: nowrap;
+        }
+      }
       .table {
         width: 100%;
         border-collapse: collapse;
@@ -48,19 +91,25 @@
     <div class="box">
       <div class="title">𝓜𝓘 𝓒𝓛𝓤𝓑</div>
       <h2 style="text-align: center">Student Profile & Event History</h2>
-      <div id="student">Loading...</div>
+      <div id="student" class="msg">Loading... (server wake aaga 30-50 seconds aagalaam)</div>
       <div id="events"></div>
     </div>
     <script>
       const t = new URLSearchParams(location.search).get("token");
+      if (!t) {
+        student.className = "msg error";
+        student.textContent =
+          "QR token illa. Membership card-la irukkura QR-a thirumba scan pannunga.";
+      } else
       fetch(
         "https://mi-club-backend-9poz.onrender.com/api/student/" +
           encodeURIComponent(t || ""),
       )
         .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
         .then((x) => {
-          if (!x.ok) throw Error();
+          if (!x.ok) throw Error(x.d && x.d.message ? x.d.message : "");
           let s = x.d.student;
+          student.className = "";
           student.innerHTML =
             '<div class="student"><b>' +
             esc(s.name) +
@@ -77,26 +126,31 @@
             return;
           }
           events.innerHTML =
-            '<table class="table"><tr><th>Date</th><th>Event</th><th>Type</th><th>Venue</th><th>Status</th></tr>' +
+            '<div class="table-wrap"><table class="table"><tr><th>Date</th><th>Event</th><th>Type</th><th>Venue</th><th>Status</th></tr>' +
             x.d.events
               .map(
                 (e) =>
                   "<tr><td>" +
                   esc(new Date(e.event_date).toLocaleDateString("en-GB")) +
                   "</td><td>" +
-                  esc(e.event_name) +
+                  esc(e.participant_event || e.event_name) +
                   "</td><td>" +
                   esc(e.event_type) +
                   "</td><td>" +
                   esc(e.venue) +
                   "</td><td>" +
-                  esc(e.participation_status) +
+                  esc(e.status || e.participation_status) +
                   "</td></tr>",
               )
               .join("") +
-            "</table>";
+            "</table></div>";
         })
-        .catch(() => (student.textContent = "Unable to load student profile."));
+        .catch((err) => {
+          student.className = "msg error";
+          student.textContent =
+            "Unable to load student profile." +
+            (err && err.message ? " (" + err.message + ")" : "");
+        });
       function esc(v) {
         return String(v ?? "").replace(
           /[&<>"']/g,
