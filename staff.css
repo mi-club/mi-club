@@ -260,7 +260,7 @@ img {
   gap: 45px;
   align-items: center;
 
-  background: rgba(255, 255, 255, 0.55);
+  background: rgb(252, 249, 249);
   border-radius: 25px;
   box-shadow: 0 10px 30px rgba(60, 50, 100, 0.1);
   backdrop-filter: blur(10px);
@@ -336,7 +336,8 @@ img {
   display: block;
   margin: 0 auto;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
+
+''}
 
 .more-details {
   display: inline-block;
