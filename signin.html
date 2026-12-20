@@ -456,6 +456,59 @@
         transform: translateY(-1px);
       }
 
+      /* ROLE TABS (Student / Staff) */
+
+      .role-tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 26px;
+        padding: 5px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.4);
+      }
+
+      .role-tab {
+        flex: 1;
+        padding: 11px 8px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: #1f145b;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+
+      .role-tab.active {
+        background: #563ed9;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(86, 62, 217, 0.3);
+      }
+
+      /* STAFF SECTION */
+
+      #staffSection {
+        display: none;
+      }
+
+      .section-heading {
+        text-align: center;
+        color: #000;
+        font-size: 21px;
+        margin-bottom: 20px;
+      }
+
+      .hint {
+        margin-top: 6px;
+        color: #333;
+        font-size: 12px;
+      }
+
+      #staffWelcome {
+        display: none;
+      }
+
       /* MOBILE */
 
       @media (max-width: 600px) {
@@ -487,8 +540,20 @@
 
       <h1 class="club-title">𝑴𝑰 𝑪𝑳𝑼𝑩</h1>
 
-      <p class="subtitle">Participant Registration</p>
+      <p class="subtitle" id="pageSubtitle">Participant Registration</p>
 
+      <!-- STUDENT / STAFF SWITCH -->
+
+      <div class="role-tabs">
+        <button type="button" class="role-tab active" id="tabStudent" onclick="switchRole('student')">
+          🎓 Student
+        </button>
+        <button type="button" class="role-tab" id="tabStaff" onclick="switchRole('staff')">
+          👩‍🏫 Staff
+        </button>
+      </div>
+
+      <div id="studentSection">
       <!-- REGISTRATION FORM -->
 
       <form id="registrationForm">
@@ -620,6 +685,83 @@
         <button type="button" class="back-btn" onclick="logoutParticipant()">
           ← Back
         </button>
+      </div>
+      </div>
+      <!-- /studentSection -->
+
+      <!-- ================= STAFF ================= -->
+
+      <div id="staffSection">
+        <div id="staffRegisterBox">
+        <!-- STAFF REGISTRATION -->
+
+        <form id="staffRegisterForm" autocomplete="off">
+          <h2 class="section-heading">Staff Registration</h2>
+
+          <div class="form-group">
+            <label for="staffName"> Name </label>
+            <input type="text" id="staffName" placeholder="Enter your name" maxlength="80" required />
+          </div>
+
+          <div class="form-group">
+            <label for="staffPassword"> Set Password </label>
+            <input type="password" id="staffPassword" placeholder="Minimum 6 characters" minlength="6" maxlength="100" autocomplete="new-password" required />
+          </div>
+
+          <div class="form-group">
+            <label for="staffPassword2"> Confirm Password </label>
+            <input type="password" id="staffPassword2" placeholder="Re-enter password" minlength="6" maxlength="100" autocomplete="new-password" required />
+            <p class="hint">Login-ku idhe name-um password-um use pannunga.</p>
+          </div>
+
+          <button type="submit" class="submit-btn">Save Staff Account</button>
+        </form>
+
+        <div class="success-message" id="staffSuccess"></div>
+
+        <div class="login-error" id="staffRegisterError"></div>
+
+        <div class="divider">OR</div>
+        </div>
+        <!-- /staffRegisterBox -->
+
+        <!-- STAFF LOGIN -->
+
+        <div id="staffLoginBox">
+          <h2 class="section-heading">Staff Login</h2>
+
+          <div class="form-group">
+            <label for="staffLoginName"> Name </label>
+            <input type="text" id="staffLoginName" placeholder="Enter your name" maxlength="80" autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label for="staffLoginPassword"> Password </label>
+            <input type="password" id="staffLoginPassword" placeholder="Enter your password" maxlength="100" autocomplete="current-password" />
+          </div>
+
+          <button type="button" class="login-submit-btn" id="staffLoginBtn" onclick="loginStaff()">
+            Login
+          </button>
+
+          <div class="login-error" id="staffLoginError"></div>
+        </div>
+
+        <!-- AFTER STAFF LOGIN -->
+
+        <div id="staffWelcome">
+          <h2 class="events-title">Welcome to MI Club</h2>
+
+          <p class="participant-details" id="staffDetails"></p>
+
+          <button type="button" class="club-card-btn" onclick="openStaffCard()">
+            🪪 Create / View Staff Card
+          </button>
+
+          <button type="button" class="back-btn" onclick="logoutStaff()">
+            ← Logout
+          </button>
+        </div>
       </div>
     </div>
 
@@ -845,6 +987,216 @@
       /* ==========================================
    BACK / LOGOUT
 ========================================== */
+
+      /* ==========================================
+   STUDENT / STAFF SWITCH
+========================================== */
+
+      function switchRole(role) {
+        const isStaff = role === "staff";
+
+        document.getElementById("studentSection").style.display = isStaff
+          ? "none"
+          : "block";
+
+        document.getElementById("staffSection").style.display = isStaff
+          ? "block"
+          : "none";
+
+        document.getElementById("tabStudent").classList.toggle("active", !isStaff);
+        document.getElementById("tabStaff").classList.toggle("active", isStaff);
+
+        document.getElementById("pageSubtitle").textContent = isStaff
+          ? "Staff Registration"
+          : "Participant Registration";
+      }
+
+      /* Staff card page "Back" opens this page on the Staff tab */
+
+      if (new URLSearchParams(location.search).get("tab") === "staff") {
+        switchRole("staff");
+      }
+
+      /* Calls the backend and explains WHY it failed
+         (server asleep / route missing / real error) */
+
+      async function staffRequest(path, body) {
+        let response;
+
+        try {
+          response = await fetch(`${API}${path}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+        } catch (error) {
+          return {
+            ok: false,
+            message:
+              "Server-ai reach panna mudiyala. Internet check pannunga, illa Render server thoongi irukkalaam - 1 nimisham kazhichu thirumba try pannunga.",
+          };
+        }
+
+        let data = {};
+
+        try {
+          data = await response.json();
+        } catch (error) {
+          /* server sent HTML, not JSON */
+        }
+
+        if (response.ok) return { ok: true, data: data };
+
+        if (!data.message) {
+          data.message =
+            response.status === 404
+              ? "Backend-la staff route illa. Pudhu server.js-a Render-la deploy pannunga."
+              : "Server error (" + response.status + "). Render logs paarunga.";
+        }
+
+        return { ok: false, message: data.message };
+      }
+
+      /* ==========================================
+   STAFF REGISTRATION
+========================================== */
+
+      document
+        .getElementById("staffRegisterForm")
+        .addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const name = document.getElementById("staffName").value.trim();
+          const password = document.getElementById("staffPassword").value;
+          const password2 = document.getElementById("staffPassword2").value;
+
+          const errorBox = document.getElementById("staffRegisterError");
+          const successBox = document.getElementById("staffSuccess");
+
+          errorBox.style.display = "none";
+          successBox.style.display = "none";
+
+          if (password.length < 6) {
+            errorBox.textContent = "❌ Password must be at least 6 characters.";
+            errorBox.style.display = "block";
+            return;
+          }
+
+          if (password !== password2) {
+            errorBox.textContent = "❌ Passwords do not match.";
+            errorBox.style.display = "block";
+            return;
+          }
+
+          {
+            const result = await staffRequest("/staff/register", {
+              name: name,
+              password: password,
+            });
+
+            if (!result.ok) {
+              errorBox.textContent = "❌ " + result.message;
+              errorBox.style.display = "block";
+              return;
+            }
+
+            successBox.textContent =
+              "✅ Staff account saved! Ippo keezha login pannunga.";
+            successBox.style.display = "block";
+
+            document.getElementById("staffLoginName").value = name;
+            document.getElementById("staffLoginPassword").value = "";
+            document.getElementById("staffRegisterForm").reset();
+
+            document.getElementById("staffLoginPassword").focus();
+
+            setTimeout(function () {
+              successBox.style.display = "none";
+            }, 6000);
+          }
+        });
+
+      /* ==========================================
+   STAFF LOGIN
+========================================== */
+
+      async function loginStaff() {
+        const name = document.getElementById("staffLoginName").value.trim();
+        const password = document.getElementById("staffLoginPassword").value;
+        const errorBox = document.getElementById("staffLoginError");
+        const button = document.getElementById("staffLoginBtn");
+
+        errorBox.style.display = "none";
+
+        if (!name || !password) {
+          errorBox.textContent = "❌ Name and password required.";
+          errorBox.style.display = "block";
+          return;
+        }
+
+        button.disabled = true;
+
+        try {
+          const result = await staffRequest("/staff/login", {
+            name: name,
+            password: password,
+          });
+
+          if (!result.ok) {
+            errorBox.textContent = "❌ " + result.message;
+            errorBox.style.display = "block";
+            return;
+          }
+
+          const data = result.data;
+
+          /* Save logged-in staff for the Staff Card page */
+
+          localStorage.setItem("miClubStaff", JSON.stringify(data.staff));
+
+          document.getElementById("staffLoginPassword").value = "";
+
+          document.getElementById("staffDetails").textContent = data.staff.name;
+
+          document.getElementById("staffRegisterBox").style.display = "none";
+          document.getElementById("staffLoginBox").style.display = "none";
+          document.getElementById("staffWelcome").style.display = "block";
+          document.getElementById("pageSubtitle").textContent = "Staff Login";
+
+          document.getElementById("staffWelcome").scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      function openStaffCard() {
+        window.location.href = "staff-card.html";
+      }
+
+      function logoutStaff() {
+        try {
+          localStorage.removeItem("miClubStaff");
+        } catch (error) {}
+
+        document.getElementById("staffWelcome").style.display = "none";
+        document.getElementById("staffRegisterBox").style.display = "block";
+        document.getElementById("staffLoginBox").style.display = "block";
+        document.getElementById("pageSubtitle").textContent = "Staff Registration";
+        document.getElementById("staffLoginError").style.display = "none";
+        document.getElementById("staffLoginName").value = "";
+        document.getElementById("staffLoginPassword").value = "";
+      }
+
+      /* Enter key logs in */
+
+      document
+        .getElementById("staffLoginPassword")
+        .addEventListener("keydown", function (e) {
+          if (e.key === "Enter") loginStaff();
+        });
 
       function logoutParticipant() {
         document.getElementById("eventsBox").style.display = "none";
