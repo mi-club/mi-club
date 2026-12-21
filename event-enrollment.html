@@ -95,6 +95,45 @@
         cursor: pointer;
       }
 
+      .optional {
+        font-weight: 400;
+        color: #777;
+        font-size: 13px;
+      }
+
+      .file-error {
+        display: none;
+        margin-top: 8px;
+        color: #c0262d;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 14px;
+        }
+
+        .box {
+          padding: 22px 16px;
+          border-radius: 16px;
+        }
+
+        .title {
+          font-size: 26px;
+        }
+
+        input,
+        select {
+          font-size: 16px;
+        }
+      }
+
       .certificate-upload small {
         display: block;
         margin-top: 8px;
@@ -134,7 +173,19 @@
             <option>Web Designing</option>
             <option>Logo Designing</option>
             <option>Hackthon</option>
+            <option value="Others">Others</option>
           </select>
+        </div>
+
+        <!-- shown only when "Others" is selected -->
+        <div class="g" id="otherWrap" style="display: none">
+          <label for="otherEvent">Event Name (Others)</label>
+          <input
+            id="otherEvent"
+            maxlength="100"
+            placeholder="Type the name of the event you participated in"
+            autocomplete="off"
+          />
         </div>
         <div class="g">
           <label>Status</label
@@ -150,7 +201,7 @@
         </div>
 
         <div class="g">
-          <label>Certificate</label>
+          <label>Certificate <span class="optional">(Optional)</span></label>
 
           <div class="certificate-upload">
             <input
@@ -160,14 +211,16 @@
             />
 
             <small>
-              Upload certificate as Image or PDF
+              Optional - you can submit without a certificate
               <br />
-              JPG, PNG, JPEG or PDF
+              JPG, PNG or PDF, maximum 3 MB
             </small>
+
+            <div class="file-error" id="fileError"></div>
           </div>
         </div>
 
-        <button class="btn">Submit Event Enrollment</button
+        <button class="btn" id="submitBtn">Submit Event Enrollment</button
         ><button
           type="button"
           class="btn back"
@@ -197,6 +250,81 @@
       }
 
       // ==============================
+      // "OTHERS" EVENT - student types the event name
+      // ==============================
+      const eventSelect = document.getElementById("event");
+      const otherWrap = document.getElementById("otherWrap");
+      const otherEvent = document.getElementById("otherEvent");
+
+      eventSelect.addEventListener("change", function () {
+        const isOthers = eventSelect.value === "Others";
+
+        otherWrap.style.display = isOthers ? "block" : "none";
+        otherEvent.required = isOthers;
+
+        if (isOthers) {
+          otherEvent.focus();
+        } else {
+          otherEvent.value = "";
+        }
+      });
+
+      // ==============================
+      // CERTIFICATE (optional)
+      // ==============================
+      const MAX_CERT_BYTES = 3 * 1024 * 1024;
+      const CERT_TYPES = ["image/png", "image/jpeg", "application/pdf"];
+
+      const certInput = document.getElementById("certificate");
+      const fileError = document.getElementById("fileError");
+
+      function showFileError(text) {
+        fileError.textContent = text;
+        fileError.style.display = text ? "block" : "none";
+      }
+
+      certInput.addEventListener("change", function () {
+        showFileError("");
+
+        const file = certInput.files[0];
+
+        if (!file) return;
+
+        if (!CERT_TYPES.includes(file.type)) {
+          certInput.value = "";
+          showFileError("❌ Only JPG, PNG or PDF files are allowed.");
+          return;
+        }
+
+        if (file.size > MAX_CERT_BYTES) {
+          certInput.value = "";
+          showFileError("❌ File is too big. Maximum size is 3 MB.");
+        }
+      });
+
+      function readAsBase64(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+
+          reader.onload = function () {
+            resolve(String(reader.result).split(",")[1] || "");
+          };
+
+          reader.onerror = reject;
+
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function showMsg(text, ok) {
+        const msg = document.getElementById("msg");
+
+        msg.textContent = text;
+        msg.style.display = "block";
+        msg.style.background = ok ? "#e8f8ee" : "#fff0f0";
+      }
+
+      // ==============================
       // EVENT ENROLLMENT
       // ==============================
       document
@@ -204,22 +332,25 @@
         .addEventListener("submit", async function (e) {
           e.preventDefault();
 
+          const submitBtn = document.getElementById("submitBtn");
+
           const eventType = document.getElementById("type").value.trim();
 
           const venue = document.getElementById("venue").value.trim();
 
-          const participantEvent = document
-            .getElementById("event")
-            .value.trim();
+          const participantEvent =
+            eventSelect.value === "Others"
+              ? otherEvent.value.trim()
+              : eventSelect.value.trim();
 
           const status = document.getElementById("status").value.trim();
 
           const eventDate = document.getElementById("date").value.trim();
-          const certificateFile =
-            document.getElementById("certificate").files[0];
+
+          const certificateFile = certInput.files[0];
 
           // ==============================
-          // VALIDATION
+          // VALIDATION (certificate is NOT required)
           // ==============================
           if (
             !p ||
@@ -230,10 +361,12 @@
             !status ||
             !eventDate
           ) {
-            const msg = document.getElementById("msg");
-            msg.textContent = "❌ Please fill all required event details.";
-            msg.style.display = "block";
-            msg.style.background = "#fff0f0";
+            showMsg(
+              eventSelect.value === "Others" && !participantEvent
+                ? "❌ Please type your event name."
+                : "❌ Please fill all required event details.",
+              false,
+            );
             return;
           }
 
@@ -249,9 +382,18 @@
             eventDate: eventDate,
           };
 
-          console.log("Sending event data:", body);
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Submitting...";
 
           try {
+            // certificate is added only if the student chose one
+            if (certificateFile) {
+              body.certificate = {
+                type: certificateFile.type,
+                data: await readAsBase64(certificateFile),
+              };
+            }
+
             const response = await fetch(API + "/event-enroll", {
               method: "POST",
               headers: {
@@ -260,16 +402,17 @@
               body: JSON.stringify(body),
             });
 
-            const data = await response.json();
-
-            const msg = document.getElementById("msg");
+            const data = await response.json().catch(() => ({}));
 
             if (!response.ok) {
-              msg.textContent =
-                "❌ " + (data.message || "Event enrollment failed");
-
-              msg.style.display = "block";
-              msg.style.background = "#fff0f0";
+              showMsg(
+                "❌ " +
+                  (data.message ||
+                    (response.status === 413
+                      ? "Certificate file is too big."
+                      : "Event enrollment failed")),
+                false,
+              );
 
               return;
             }
@@ -277,27 +420,29 @@
             // ==============================
             // SUCCESS
             // ==============================
-            msg.textContent = "✅ Event Enrollment Submitted Successfully!";
-
-            msg.style.display = "block";
-            msg.style.background = "#e8f8ee";
+            showMsg("✅ Event Enrollment Submitted Successfully!", true);
 
             // Reset only event fields
             document.getElementById("type").value = "";
             document.getElementById("venue").value = "";
-            document.getElementById("event").value = "";
+            eventSelect.value = "";
+            otherEvent.value = "";
+            otherEvent.required = false;
+            otherWrap.style.display = "none";
             document.getElementById("status").value = "";
             document.getElementById("date").value = "";
+            certInput.value = "";
+            showFileError("");
           } catch (error) {
             console.error("Event enrollment error:", error);
 
-            const msg = document.getElementById("msg");
-
-            msg.textContent =
-              "❌ Cannot connect to server. Please make sure backend is running.";
-
-            msg.style.display = "block";
-            msg.style.background = "#fff0f0";
+            showMsg(
+              "❌ Cannot connect to server. Please try again in a minute.",
+              false,
+            );
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Event Enrollment";
           }
         });
     </script>

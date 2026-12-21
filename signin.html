@@ -152,31 +152,6 @@
         box-shadow: 0 0 0 3px rgba(86, 62, 217, 0.1);
       }
 
-      /* REGISTER NUMBER PREFIX */
-
-      .reg-number-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .reg-prefix {
-        flex-shrink: 0;
-        min-width: 52px;
-        text-align: center;
-        padding: 14px 10px;
-        border-radius: 11px;
-        background: #f0edfd;
-        color: #563ed9;
-        font-weight: 700;
-        font-size: 15px;
-        border: 1px solid #d8d8d8;
-      }
-
-      .reg-number-row input {
-        flex: 1;
-      }
-
       /* SUBMIT BUTTON */
 
       .submit-btn {
@@ -589,15 +564,15 @@
         <div class="form-group">
           <label for="regNumber"> Register Number </label>
 
-          <div class="reg-number-row">
-            <span class="reg-prefix" id="regPrefix">—</span>
-            <input
-              type="text"
-              id="regNumber"
-              placeholder="Enter remaining digits"
-              required
-            />
-          </div>
+          <input
+            type="text"
+            id="regNumber"
+            placeholder="Enter your full register number"
+            autocomplete="off"
+            autocapitalize="characters"
+            maxlength="20"
+            required
+          />
         </div>
 
         <button type="submit" class="submit-btn">Submit Registration</button>
@@ -772,21 +747,14 @@
 
       const API = "https://mi-club-backend-9poz.onrender.com";
 
-      /* ==========================================
-   DOMAIN → REGISTER NUMBER PREFIX
-========================================== */
+      /* Register number: student types the full number himself/herself.
+         Spaces are removed and letters are made capital. */
 
-      const DOMAIN_PREFIX = {
-        CS: "C4S208",
-        AI: "C4S207",
-        BCA: "C4S204",
-        DSA: "C5S206",
-      };
-
-      document.getElementById("domain").addEventListener("change", function () {
-        const prefix = DOMAIN_PREFIX[this.value] || "—";
-        document.getElementById("regPrefix").textContent = prefix;
-      });
+      function cleanRegisterNumber(value) {
+        return String(value || "")
+          .replace(/\s+/g, "")
+          .toUpperCase();
+      }
 
       /* ==========================================
    REGISTRATION
@@ -803,13 +771,9 @@
 
           const domain = document.getElementById("domain").value;
 
-          const prefix = DOMAIN_PREFIX[domain] || "";
-
-          const regNumberSuffix = document
-            .getElementById("regNumber")
-            .value.trim();
-
-          const registerNumber = prefix + regNumberSuffix;
+          const registerNumber = cleanRegisterNumber(
+            document.getElementById("regNumber").value,
+          );
 
           if (!domain) {
             alert("❌ Please select a domain first.");
@@ -856,8 +820,6 @@
 
             document.getElementById("registrationForm").reset();
 
-            document.getElementById("regPrefix").textContent = "—";
-
             /* Hide message */
 
             setTimeout(function () {
@@ -895,9 +857,9 @@
       async function loginParticipant() {
         const loginName = document.getElementById("loginName").value.trim();
 
-        const loginRegNumber = document
-          .getElementById("loginRegNumber")
-          .value.trim();
+        const loginRegNumber = cleanRegisterNumber(
+          document.getElementById("loginRegNumber").value,
+        );
 
         const loginError = document.getElementById("loginError");
 

@@ -296,8 +296,8 @@
 
       /* Box that takes the scaled size of the card (JS keeps it in sync) */
       .card-scale {
-        width: 560px;
-        height: 340px;
+        width: 640px;
+        height: 427px;
         flex-shrink: 0;
       }
 
@@ -306,9 +306,9 @@
        ===================================================== */
 
       .club-card {
-        width: 560px;
+        width: 640px;
 
-        height: 340px;
+        height: 427px;
 
         flex-shrink: 0;
 
@@ -318,19 +318,15 @@
 
         overflow: hidden;
 
-        padding: 23px 27px;
+        padding: 0;
 
         border-radius: 16px;
 
         border: 2px solid #111;
 
-        /*
-        BACKGROUND IMAGE
-
-        Put your image here:
-
-        /* ONLY YOUR IMAGE */
-        background-image: url("https://ik.imagekit.io/b8x4oexr9/college-website/images/crd.png");
+        /* BACKGROUND IMAGE - already has logo, college name and MI CLUB.
+           Upload club-card-bg.png next to this file (or change the URL). */
+        background-image: url("https://ik.imagekit.io/b8x4oexr9/college-website/images/Futuristic%20MI%20Club%20Staff%20Card%20Design.png");
 
         background-size: cover;
         background-position: center;
@@ -343,18 +339,18 @@
 
       .card-qr {
         position: absolute;
-        right: 22px;
-        bottom: 45px;
+        right: 26px;
+        top: 160px;
         z-index: 4;
-        width: 104px;
+        width: 140px;
         text-align: center;
       }
 
       #qrCode {
-        width: 94px;
-        height: 94px;
+        width: 140px;
+        height: 140px;
         margin: 0 auto;
-        padding: 2px;
+        padding: 4px;
         background: #fff;
         border: 2px solid #000;
         border-radius: 5px;
@@ -362,15 +358,15 @@
 
       #qrCode img,
       #qrCode canvas {
-        width: 90px !important;
-        height: 90px !important;
+        width: 128px !important;
+        height: 128px !important;
         display: block;
       }
 
       .qr-label {
-        margin-top: 4px;
-        color: #000;
-        font-size: 7px;
+        margin-top: 6px;
+        color: #fff;
+        font-size: 10px;
         font-weight: 900;
         letter-spacing: 0.5px;
       }
@@ -464,15 +460,17 @@
       /* ================= CARD CONTENT ================= */
 
       .card-content {
-        position: relative;
+        position: absolute;
 
         z-index: 2;
 
+        left: 34px;
+        right: 186px;
+        top: 160px;
+
         display: flex;
 
-        gap: 22px;
-
-        margin-top: 3px;
+        gap: 20px;
 
         align-items: center;
       }
@@ -480,8 +478,8 @@
       /* PHOTO */
 
       .card-photo {
-        width: 112px;
-        height: 137px;
+        width: 125px;
+        height: 150px;
 
         flex-shrink: 0;
 
@@ -533,7 +531,7 @@
       }
 
       .card-label {
-        width: 130px;
+        width: 98px;
 
         flex-shrink: 0;
 
@@ -743,8 +741,8 @@
         }
 
         .card-scale {
-          width: 560px !important;
-          height: 340px !important;
+          width: 640px !important;
+          height: 427px !important;
         }
       }
 
@@ -1318,99 +1316,72 @@
 
           <div class="card-wrapper" id="cardWrapper">
             <div class="card-scale" id="cardScale">
-            <!-- =================================================
+              <!-- =================================================
                MI CLUB MEMBERSHIP CARD
           ================================================= -->
 
-            <div class="club-card" id="clubCard">
-              <!-- ================= CARD HEADER ================= -->
+              <div class="club-card" id="clubCard">
+                <!-- ================= CARD HEADER ================= -->
 
-              <div class="card-top">
-                <!-- LEFT COLLEGE LOGO -->
+                <!-- ================= CARD BODY ================= -->
 
-                <img
-                  src="https://ik.imagekit.io/b8x4oexr9/college-website/images/logo3.png?updatedAt=1796710944921"
-                  class="college-logo"
-                  alt="Mangayarkarasi College Logo"
-                />
+                <div class="card-content">
+                  <!-- STUDENT PHOTO -->
 
-                <!-- CENTER TEXT -->
+                  <div class="card-photo">
+                    <img id="cardPhoto" alt="Participant Photo" />
 
-                <div class="card-heading">
-                  <div class="college-name">
-                    Mangayarkarsi College of Arts and Science for Women
+                    <div
+                      id="cardPhotoPlaceholder"
+                      class="card-photo-placeholder"
+                    >
+                      PHOTO
+                    </div>
                   </div>
 
-                  <div class="club-name">𝑴𝑰 𝑪𝑳𝑼𝑩</div>
+                  <!-- STUDENT DETAILS -->
 
-                  <div class="membership-title">MEMBERSHIP CARD</div>
-                </div>
-              </div>
+                  <div class="card-details">
+                    <!-- NAME -->
 
-              <!-- ================= CARD BODY ================= -->
+                    <div class="card-row">
+                      <div class="card-label">Name</div>
 
-              <div class="card-content">
-                <!-- STUDENT PHOTO -->
+                      <div class="card-value" id="previewName">—</div>
+                    </div>
 
-                <div class="card-photo">
-                  <img id="cardPhoto" alt="Participant Photo" />
+                    <!-- REGISTER NUMBER -->
 
-                  <div id="cardPhotoPlaceholder" class="card-photo-placeholder">
-                    PHOTO
-                  </div>
-                </div>
+                    <div class="card-row">
+                      <div class="card-label">Register Number</div>
 
-                <!-- STUDENT DETAILS -->
+                      <div class="card-value" id="previewRegister">—</div>
+                    </div>
 
-                <div class="card-details">
-                  <!-- NAME -->
+                    <!-- BATCH -->
 
-                  <div class="card-row">
-                    <div class="card-label">Name</div>
+                    <div class="card-row">
+                      <div class="card-label">Batch</div>
 
-                    <div class="card-value" id="previewName">—</div>
-                  </div>
+                      <div class="card-value" id="previewBatch">—</div>
+                    </div>
 
-                  <!-- REGISTER NUMBER -->
+                    <!-- DOMAIN -->
 
-                  <div class="card-row">
-                    <div class="card-label">Register Number</div>
+                    <div class="card-row">
+                      <div class="card-label">Domain</div>
 
-                    <div class="card-value" id="previewRegister">—</div>
-                  </div>
-
-                  <!-- BATCH -->
-
-                  <div class="card-row">
-                    <div class="card-label">Batch</div>
-
-                    <div class="card-value" id="previewBatch">—</div>
-                  </div>
-
-                  <!-- DOMAIN -->
-
-                  <div class="card-row">
-                    <div class="card-label">Domain</div>
-
-                    <div class="card-value" id="previewDomain">—</div>
+                      <div class="card-value" id="previewDomain">—</div>
+                    </div>
                   </div>
                 </div>
+
+                <!-- ================= QR CODE ================= -->
+                <div class="card-qr">
+                  <div id="qrCode"></div>
+                  <div class="qr-label">SCAN ME</div>
+                </div>
               </div>
-
-              <!-- ================= QR CODE ================= -->
-              <div class="card-qr">
-                <div id="qrCode"></div>
-                <div class="qr-label">SCAN ME</div>
-              </div>
-
-              <!-- ================= CARD FOOTER ================= -->
-
-              <div class="card-footer">
-                <span> MI CLUB </span>
-
-                <span class="valid-badge"> OFFICIAL MEMBER </span>
-              </div>
-            </div>
             </div>
           </div>
         </section>
@@ -1422,7 +1393,7 @@
     <script>
       /* Unga hosted website address (example: "https://mi-club.netlify.app").
          Live Server-la test panna mattum empty-aa vidunga. */
-      const PUBLIC_SITE_URL = "";
+      const PUBLIC_SITE_URL = "https://mi-club-beryl.vercel.app/";
 
       let participant = null;
 
@@ -1493,17 +1464,24 @@
           !participant.qrToken ||
           typeof QRCode === "undefined"
         ) {
-          console.warn("QR not generated: qrToken missing in miClubParticipant, or QR library not loaded.");
+          console.warn(
+            "QR not generated: qrToken missing in miClubParticipant, or QR library not loaded.",
+          );
           return;
         }
 
         /* Phone-la scan aaga, public (hosted) website URL venum.
            127.0.0.1 / localhost phone-la open aagaadhu. */
-        const baseUrl = (PUBLIC_SITE_URL || location.origin).replace(/\/+$/, "");
+        const baseUrl = (PUBLIC_SITE_URL || location.origin).replace(
+          /\/+$/,
+          "",
+        );
 
         if (/^https?:\/\/(localhost|127\.0\.0\.1)/.test(baseUrl)) {
           console.warn(
-            "QR points to " + baseUrl + " - a phone cannot open this. Set PUBLIC_SITE_URL.",
+            "QR points to " +
+              baseUrl +
+              " - a phone cannot open this. Set PUBLIC_SITE_URL.",
           );
         }
 
@@ -1609,7 +1587,7 @@
         const box = document.getElementById("cardScale");
 
         try {
-          /* capture at the real 560x340 size, not the scaled-down size */
+          /* capture at the real 640x427 size, not the scaled-down size */
           card.style.transform = "none";
           box.style.width = CARD_W + "px";
           box.style.height = CARD_H + "px";
@@ -1653,11 +1631,11 @@
       loadParticipant();
 
       /* ==========================================
-       FIT CARD TO SCREEN (card keeps its 560x340 design)
+       FIT CARD TO SCREEN (card keeps its 640x427 design)
     ========================================== */
 
-      const CARD_W = 560;
-      const CARD_H = 340;
+      const CARD_W = 640;
+      const CARD_H = 427;
 
       function fitCard() {
         const wrap = document.getElementById("cardWrapper");

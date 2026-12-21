@@ -292,8 +292,8 @@
 
       /* Box that takes the scaled size of the card (JS keeps it in sync) */
       .card-scale {
-        width: 560px;
-        height: 340px;
+        width: 640px;
+        height: 427px;
         flex-shrink: 0;
       }
 
@@ -302,9 +302,9 @@
        ===================================================== */
 
       .club-card {
-        width: 560px;
+        width: 640px;
 
-        height: 340px;
+        height: 427px;
 
         flex-shrink: 0;
 
@@ -314,19 +314,15 @@
 
         overflow: hidden;
 
-        padding: 23px 27px;
+        padding: 0;
 
         border-radius: 16px;
 
         border: 2px solid #111;
 
-        /*
-        BACKGROUND IMAGE
-
-        Put your image here:
-
-        /* ONLY YOUR IMAGE */
-        background-image: url("https://ik.imagekit.io/b8x4oexr9/college-website/images/crd.png");
+        /* BACKGROUND IMAGE - already has logo, college name and MI CLUB.
+           Upload club-card-bg.png next to this file (or change the URL). */
+        background-image: url("club-card-bg.png");
 
         background-size: cover;
         background-position: center;
@@ -425,16 +421,31 @@
 
       /* ================= CARD CONTENT ================= */
 
+      .staff-badge {
+        position: absolute;
+        z-index: 2;
+        top: 152px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 5px;
+      }
+
       .card-content {
-        position: relative;
+        position: absolute;
 
         z-index: 2;
 
+        left: 40px;
+        right: 40px;
+        top: 188px;
+
         display: flex;
 
-        gap: 22px;
-
-        margin-top: 3px;
+        gap: 26px;
 
         align-items: center;
       }
@@ -442,8 +453,8 @@
       /* PHOTO */
 
       .card-photo {
-        width: 112px;
-        height: 137px;
+        width: 120px;
+        height: 145px;
 
         flex-shrink: 0;
 
@@ -491,11 +502,11 @@
 
         align-items: baseline;
 
-        margin-bottom: 11px;
+        margin-bottom: 16px;
       }
 
       .card-label {
-        width: 130px;
+        width: 120px;
 
         flex-shrink: 0;
 
@@ -521,7 +532,7 @@
 
         color: #f5f0f0;
 
-        font-size: 14px;
+        font-size: 17px;
 
         font-weight: 900;
 
@@ -705,8 +716,8 @@
         }
 
         .card-scale {
-          width: 560px !important;
-          height: 340px !important;
+          width: 640px !important;
+          height: 427px !important;
         }
       }
 
@@ -1280,27 +1291,7 @@
             <div class="club-card" id="clubCard">
               <!-- ================= CARD HEADER ================= -->
 
-              <div class="card-top">
-                <!-- LEFT COLLEGE LOGO -->
-
-                <img
-                  src="https://ik.imagekit.io/b8x4oexr9/college-website/images/logo3.png?updatedAt=1796710944921"
-                  class="college-logo"
-                  alt="Mangayarkarasi College Logo"
-                />
-
-                <!-- CENTER TEXT -->
-
-                <div class="card-heading">
-                  <div class="college-name">
-                    Mangayarkarsi College of Arts and Science for Women
-                  </div>
-
-                  <div class="club-name">𝑴𝑰 𝑪𝑳𝑼𝑩</div>
-
-                  <div class="membership-title">STAFF CARD</div>
-                </div>
-              </div>
+              <div class="staff-badge">STAFF CARD</div>
 
               <!-- ================= CARD BODY ================= -->
 
@@ -1336,14 +1327,7 @@
                 </div>
               </div>
 
-              <!-- ================= CARD FOOTER ================= -->
-
-              <div class="card-footer">
-                <span> MI CLUB </span>
-
-                <span class="valid-badge"> OFFICIAL STAFF </span>
               </div>
-            </div>
             </div>
           </div>
         </section>
@@ -1533,7 +1517,7 @@
         const box = document.getElementById("cardScale");
 
         try {
-          /* capture at the real 560x340 size, not the scaled-down size */
+          /* capture at the real 640x427 size, not the scaled-down size */
           card.style.transform = "none";
           box.style.width = CARD_W + "px";
           box.style.height = CARD_H + "px";
@@ -1581,11 +1565,11 @@
       loadStaff();
 
       /* ==========================================
-       FIT CARD TO SCREEN (card keeps its 560x340 design)
+       FIT CARD TO SCREEN (card keeps its 640x427 design)
     ========================================== */
 
-      const CARD_W = 560;
-      const CARD_H = 340;
+      const CARD_W = 640;
+      const CARD_H = 427;
 
       function fitCard() {
         const wrap = document.getElementById("cardWrapper");

@@ -932,6 +932,14 @@
 
           const events = await response.json();
 
+          /* Database has events -> show those (the hard-coded cards are
+             only a backup while the server wakes up / if it is down) */
+          if (!Array.isArray(events) || events.length === 0) return;
+
+          container.parentElement
+            .querySelectorAll(":scope > .event-card")
+            .forEach((card) => card.remove());
+
           container.innerHTML = "";
 
           events.forEach((event) => {
@@ -978,7 +986,7 @@
           });
         } catch (error) {
           console.error("Events loading error:", error);
-          container.innerHTML = "<p>Unable to load events.</p>";
+          /* hard-coded event cards stay visible as a backup */
         }
       }
 
